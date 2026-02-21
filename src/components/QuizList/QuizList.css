@@ -1,35 +1,33 @@
-/* 1. Definición de Variables (Paleta de colores) */
+/* 1. Definición de Variables (Paleta de colores) - Estilo Jujutsu Kaisen */
 :root {
-  /* Colores por defecto (Tema Claro) */
-  --bg-main: #f4f7f6;
-  --bg-card: #ffffff;
-  --text-primary: #2d3436;
-  --text-secondary: #636e72;
-  --border-color: #dfe6e9;
-  --accent-color: #00cec9;
-  --accent-hover: #00b894;
-  --shadow: rgba(0, 0, 0, 0.1);
+  /* Colores principales (Tema oscuro por defecto para JJK) */
+  --bg-main: #0a0a0c; /* Casi negro profundo */
+  --bg-card: #15151a; /* Gris muy oscuro */
+  --text-primary: #f0f0f5; /* Blanco humo */
+  --text-secondary: #a0a0b0; /* Gris apagado */
+  --border-color: #310000; /* Rojo oscuro/sangre */
+  --accent-color: #c00000; /* Rojo carmesí intenso */
+  --accent-hover: #ff1a1a; /* Rojo brillante */
+  --shadow: rgba(180, 0, 0, 0.2); /* Sombra rojiza */
 }
 
 /* 2. Sobreescritura para Tema Oscuro */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-main: #121212;
-    --bg-card: #1e1e1e;
-    --text-primary: #f5f6fa;
-    --text-secondary: #b2bec3;
-    --border-color: #2d3436;
-    --accent-color: #81ecec;
-    --accent-hover: #00cec9;
-    --shadow: rgba(0, 0, 0, 0.5);
+    --bg-main: #050508;
+    --bg-card: #0f0f15;
+    --border-color: #4a0000;
+    --shadow: rgba(220, 0, 0, 0.25);
   }
 }
 
 /* 3. Aplicación de Estilos */
 body {
   background-color: var(--bg-main);
+  background-image: radial-gradient(circle at 50% 0%, #1a0000 0%, var(--bg-main) 70%); /* Efecto de aura */
   color: var(--text-primary);
   transition: background-color 0.3s ease;
+  min-height: 100vh;
 }
 
 .quiz-container {
@@ -43,6 +41,11 @@ body {
   text-align: center;
   margin-bottom: 2rem;
   color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px var(--accent-color); /* Resplandor rojo maldito */
+  font-weight: 800;
+  font-size: 2.5rem;
 }
 
 .quiz-grid {
@@ -54,88 +57,160 @@ body {
 .quiz-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 15px;
+  border-left: 4px solid var(--accent-color); /* Borde lateral destacado al estilo JJK */
+  border-radius: 6px; 
   padding: 1.5rem;
-  box-shadow: 0 4px 12px var(--shadow);
-  transition: transform 0.2s, background-color 0.3s;
+  box-shadow: 0 4px 15px var(--shadow);
+  transition: transform 0.2s, box-shadow 0.3s, border-color 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto rasguño / aura al pasar el mouse por encima */
+.quiz-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(192, 0, 0, 0.1), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.5s;
+}
+
+.quiz-card:hover::before {
+  left: 150%;
 }
 
 .quiz-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(220, 0, 0, 0.4);
+  border-color: var(--accent-hover);
 }
 
 .quiz-card h3 {
-  margin: 10px 0;
+  margin: 15px 0 10px;
   color: var(--text-primary);
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .quiz-card p {
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  margin-bottom: 5px;
 }
 
-/* Etiquetas (Mantenemos colores fijos para legibilidad) */
+/* Etiquetas (Niveles de Hechicería) */
 .badge {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-weight: bold;
+  letter-spacing: 2px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-weight: 800;
+  display: inline-block;
+  border: 1px solid transparent;
 }
 
-.facil { background: #00f1ad; color: #00392b; }
-.intermedio { background: #ffeaa7; color: #5f4d00; }
-.avanzado { background: #ff7675; color: #4b0000; }
+.fácil, .facil { 
+  background: rgba(77, 148, 255, 0.1); 
+  color: #4d94ff; 
+  border-color: #4d94ff; 
+  box-shadow: 0 0 5px rgba(77, 148, 255, 0.2);
+} 
+.intermedio { 
+  background: rgba(160, 32, 240, 0.1); 
+  color: #b366ff; 
+  border-color: #b366ff; 
+  box-shadow: 0 0 5px rgba(160, 32, 240, 0.2);
+} 
+.avanzado { 
+  background: rgba(192, 0, 0, 0.1); 
+  color: #ff3333; 
+  border-color: #ff3333; 
+  box-shadow: 0 0 5px rgba(192, 0, 0, 0.2);
+} 
 
 /* Botón adaptable */
 .btn-play {
   width: 100%;
-  background-color: var(--accent-color);
-  color: #1e1e1e; /* Texto siempre oscuro en el botón para contraste */
-  border: none;
+  background-color: transparent;
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
   padding: 12px;
-  border-radius: 8px;
+  border-radius: 4px;
   font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
   cursor: pointer;
-  margin-top: 15px;
-  transition: background-color 0.2s;
+  margin-top: 20px;
+  transition: all 0.3s ease;
 }
 
 .btn-play:hover {
-  background-color: var(--accent-hover);
+  background-color: var(--accent-color);
+  color: #fff;
+  box-shadow: 0 0 15px var(--accent-color);
 }
 
 .quiz-detail-container {
   max-width: 800px;
   margin: 40px auto;
   padding: 20px;
-  animation: fadeIn 0.3s ease-in;
+  animation: fadeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .btn-back {
   background: none;
   border: none;
-  color: var(--accent-color);
+  color: var(--text-secondary);
   cursor: pointer;
   font-weight: bold;
-  margin-bottom: 20px;
+  font-size: 1rem;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.2s;
+}
+
+.btn-back:hover {
+  color: var(--accent-color);
+  text-shadow: 0 0 5px var(--accent-color);
+}
+
+.btn-back::before {
+  content: '←';
 }
 
 .detail-card {
   background: var(--bg-card);
   padding: 40px;
-  border-radius: 20px;
+  border-radius: 8px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 10px 30px var(--shadow);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+  position: relative;
+}
+
+.detail-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 8px;
+  box-shadow: inset 0 0 20px rgba(192, 0, 0, 0.05);
+  pointer-events: none;
 }
 
 .preguntas-preview {
   margin: 30px 0;
   text-align: left;
-  background: var(--bg-main);
-  padding: 20px;
-  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 25px;
+  border-radius: 6px;
+  border-left: 2px solid var(--text-secondary);
 }
 
 .preguntas-preview ul {
@@ -144,24 +219,63 @@ body {
 }
 
 .preguntas-preview li {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border-color);
-  font-size: 0.9rem;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 1rem;
+  position: relative;
+  padding-left: 20px;
+}
+
+.preguntas-preview li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: var(--accent-color);
+  text-shadow: 0 0 3px var(--accent-color);
+}
+
+.preguntas-preview li:last-child {
+  border-bottom: none;
 }
 
 .btn-start {
   width: 100%;
-  padding: 15px;
-  background: #2ecc71;
+  padding: 16px;
+  background: var(--accent-color);
   color: white;
   border: none;
-  border-radius: 10px;
-  font-size: 1.1rem;
-  font-weight: bold;
+  border-radius: 4px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
   cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-start::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(45deg, var(--accent-color), #ff3333, var(--accent-color));
+  z-index: -1;
+  transition: opacity 0.3s;
+  opacity: 0;
+}
+
+.btn-start:hover::before {
+  opacity: 1;
+}
+
+.btn-start:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px var(--accent-color);
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }

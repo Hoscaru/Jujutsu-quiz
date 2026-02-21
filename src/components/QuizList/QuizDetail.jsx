@@ -1,27 +1,53 @@
-import React, {useState} from "react";
+import React, { useState, useEffect } from "react";
 import './QuizList'
 
 export const QuizDetail = ({ quiz, onVolver }) => {
 
     const [currentQuestion, setCurrentQuestion] = useState(0);
-    const [inGame, setInGame] =  useState(false);
+    const [inGame, setInGame] = useState(false);
     const [score, setScore] = useState(0);
     const [quizEnded, setQuizEnded] = useState(false);
     const [showMessage, setShowMessage] = useState(false);
 
+    //ESTADO PARA EL TIMER
+    const [timeLeft, setTimeLeft] = useState(10);
     const preguntas = quiz.preguntas;
     const currentQuizItem = preguntas[currentQuestion];
-    
+
     const handleStartGame = () => {
         setInGame(true);
         setCurrentQuestion(0);
         setScore(0);
         setQuizEnded(false);
+        setTimeLeft(10);
     };
+
+    useEffect(() => {
+        // Si el juego no está activo o ya terminó, detener el temporizador
+        if (!inGame || quizEnded) return;
+
+        // Si el tiempo llega a 0, pasamos a la siguiente pregunta o terminamos
+        if (timeLeft === 0) {
+            if (currentQuestion + 1 < preguntas.length) {
+                setCurrentQuestion(prev => prev + 1);
+                setTimeLeft(10); // Reiniciar para la nueva pregunta
+            } else {
+                setQuizEnded(true);
+            }
+            return;
+        }
+
+        // Restamos 1 al tiempo cada segundo
+        const timer = setInterval(() => {
+            setTimeLeft(prev => prev - 1);
+        }, 1000);
+
+        return () => clearInterval(timer);
+    }, [timeLeft, inGame, quizEnded, currentQuestion, preguntas.length]);
 
     const handleAnswer = (selectedIndex) => {
         const isCorrect = selectedIndex === currentQuizItem.respuestaCorrecta;
-        
+
         if (isCorrect) {
             setScore(score + 1);
             setShowMessage(true);
@@ -31,6 +57,7 @@ export const QuizDetail = ({ quiz, onVolver }) => {
         setTimeout(() => {
             if (currentQuestion + 1 < preguntas.length) {
                 setCurrentQuestion(currentQuestion + 1);
+                setTimeLeft(10); // Reiniciar después de responder manualmente
             } else {
                 setQuizEnded(true);
             }
@@ -38,7 +65,7 @@ export const QuizDetail = ({ quiz, onVolver }) => {
     };
 
     //ESTRUCTURA PARA CUANDO EL JUEGO ESTE ACTIVO
-    if(inGame && !quizEnded){
+    if (inGame && !quizEnded) {
         return (
             <div className="quiz-detail-container">
                 {showMessage && (
@@ -57,17 +84,24 @@ export const QuizDetail = ({ quiz, onVolver }) => {
                         ¡Correcto! ✓
                     </div>
                 )}
-                
+
                 <div className="detail-card">
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
                         <span className="badge">Pregunta {currentQuestion + 1} de {preguntas.length}</span>
+                        <span className="badge" style={{
+                            background: timeLeft <= 3 ? '#ff1a1a' : 'transparent',
+                            color: timeLeft <= 3 ? 'white' : 'var(--accent-color)',
+                            border: '1px solid var(--accent-color)'
+                        }}>
+                            ⏳ {timeLeft}s
+                        </span>
                         <span className="badge" style={{ background: 'var(--accent-color)', color: '#1e1e1e' }}>Puntos: {score}</span>
                     </div>
                     <h2 style={{ marginBottom: '30px' }}>{currentQuizItem.enunciado}</h2>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                         {currentQuizItem.opciones.map((opcion, index) => (
-                            <button 
-                                key={index} 
+                            <button
+                                key={index}
                                 className="btn-play"
                                 onClick={() => handleAnswer(index)}
                             >
@@ -81,7 +115,7 @@ export const QuizDetail = ({ quiz, onVolver }) => {
     }
 
     //ESTRUCTURA PARA CUANDO EL JUEGO TERMINA
-    if(quizEnded){
+    if (quizEnded) {
         const percentage = (score / preguntas.length) * 100;
         const getMessage = () => {
             if (percentage === 100) return "¡Perfecto! 🎉";
@@ -95,9 +129,9 @@ export const QuizDetail = ({ quiz, onVolver }) => {
                 <div className="detail-card" style={{ textAlign: 'center' }}>
                     <h1 style={{ fontSize: '2.5rem', marginBottom: '10px' }}>{getMessage()}</h1>
                     <h2 style={{ color: 'var(--text-secondary)', marginBottom: '30px' }}>Quiz Completado</h2>
-                    <div style={{ 
-                        background: 'var(--bg-main)', 
-                        padding: '30px', 
+                    <div style={{
+                        background: 'var(--bg-main)',
+                        padding: '30px',
                         borderRadius: '15px',
                         marginBottom: '30px'
                     }}>
@@ -146,7 +180,7 @@ export const QuizDetail = ({ quiz, onVolver }) => {
                                 ))}
                             </ul>
                         </li>
-                        ))}
+                    ))}
                 </ul>
             </div>
 
